@@ -6,7 +6,6 @@ import java.awt.*;
 public class Main {
     
     public static void main(String[] args) {
-        // Lancement de l'interface dans le thread dédié (comme en cours)
         SwingUtilities.invokeLater(Main::creerInterface);
     }
     
