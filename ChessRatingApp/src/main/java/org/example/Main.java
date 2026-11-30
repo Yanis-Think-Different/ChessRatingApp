@@ -1,17 +1,54 @@
 package org.example;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import javax.swing.*;
+import java.awt.*;
+
 public class Main {
-    static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
+    
+    public static void main(String[] args) {
+        // Lancement de l'interface dans le thread dédié (comme en cours)
+        SwingUtilities.invokeLater(Main::creerInterface);
+    }
+    
+    private static void creerInterface() {
+        var frame = new JFrame("Analyseur PGN");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setSize(800, 600);
+        frame.setLayout(new BorderLayout(10, 10));
         
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
-        }
+        var panelHaut = new JPanel(new BorderLayout(5, 5));
+        panelHaut.setBorder(BorderFactory.createEmptyBorder(10, 10, 0, 10)); // Marges
+        
+        var zonePgn = new JTextArea();
+        zonePgn.setFont(new Font("Monospaced", Font.PLAIN, 12));
+        var scrollPgn = new JScrollPane(zonePgn);
+        scrollPgn.setBorder(BorderFactory.createTitledBorder("Collez votre PGN ici"));
+        
+        var boutonAnalyser = new JButton("Analyser la partie");
+        boutonAnalyser.addActionListener(e -> {
+            String pgn = zonePgn.getText();
+            if (pgn.isBlank()) {
+                JOptionPane.showMessageDialog(frame, "Le PGN est vide !", "Erreur", JOptionPane.WARNING_MESSAGE);
+                return;
+            }
+            JOptionPane.showMessageDialog(frame, "PGN reçu !\nTaille : " + pgn.length() + " caractères.");
+        });
+        
+        panelHaut.add(scrollPgn, BorderLayout.CENTER);
+        panelHaut.add(boutonAnalyser, BorderLayout.SOUTH);
+        
+        var zoneResultats = new JTextArea();
+        zoneResultats.setEditable(false);
+        zoneResultats.setFont(new Font("Monospaced", Font.PLAIN, 14));
+        var scrollResultats = new JScrollPane(zoneResultats);
+        scrollResultats.setBorder(BorderFactory.createTitledBorder("Résultats de l'analyse"));
+        
+        var splitPane = new JSplitPane(JSplitPane.VERTICAL_SPLIT, panelHaut, scrollResultats);
+        splitPane.setDividerLocation(300);
+        splitPane.setResizeWeight(0.3);
+        
+        frame.add(splitPane, BorderLayout.CENTER);
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
     }
 }
