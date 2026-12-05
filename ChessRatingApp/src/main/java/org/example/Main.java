@@ -5,6 +5,8 @@ import java.awt.*;
 
 public class Main {
     
+    private final String path = "/ChessRatingApp";
+    
     public static void main(String[] args) {
         SwingUtilities.invokeLater(Main::creerInterface);
     }
